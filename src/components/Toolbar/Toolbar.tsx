@@ -15,11 +15,8 @@ const PLAYER_MODES: { mode: InputMode; label: string }[] = [
   { mode: 'line', label: 'Line' },
 ]
 
-// Murdoku plays in notes by default, so Note leads.
-const MURDOKU_PLAYER_MODES = [
-  ...PLAYER_MODES.filter(m => m.mode === 'note'),
-  ...PLAYER_MODES.filter(m => m.mode !== 'note'),
-]
+// Murdoku's Normal mode already notes (tap) and places (hold), so Note would be a duplicate.
+const MURDOKU_PLAYER_MODES = PLAYER_MODES.filter(m => m.mode !== 'note')
 
 const MARK_SHAPES: MarkShape[] = ['circle', 'square', 'triangle', 'diamond', 'pentagon', 'hexagon', 'star', 'dot', 'bigcircle', 'bigcirclefilled', 'dashV', 'dashH', 'arrowLeft', 'arrowDown', 'arrowRight', 'arrowUp']
 const MARK_LABELS: Record<MarkShape, string> = {
@@ -95,8 +92,6 @@ interface ToolbarProps {
   onImageImport?: () => void
   edgeImageMode?: boolean
   onEdgeImageModeToggle?: () => void
-  /** Mode a selected mode button returns to when clicked again. */
-  defaultMode?: InputMode
   activeMark?: MarkShape | null
   onActiveMarkChange?: (mark: MarkShape | null) => void
   onMarkSelect?: (shape: MarkShape) => void
@@ -173,7 +168,6 @@ export function Toolbar({
   onImageImport,
   edgeImageMode = false,
   onEdgeImageModeToggle,
-  defaultMode = 'normal',
   activeMark = null,
   onActiveMarkChange,
   onMarkSelect,
@@ -268,7 +262,7 @@ export function Toolbar({
     <button
       key={m.mode}
       className={`tb-btn ${inputMode === m.mode ? 'selected' : ''}`}
-      onClick={() => onInputModeChange(inputMode === m.mode ? defaultMode : m.mode)}
+      onClick={() => onInputModeChange(inputMode === m.mode ? 'normal' : m.mode)}
     >
       {m.label}
     </button>

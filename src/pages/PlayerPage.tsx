@@ -82,10 +82,8 @@ export function PlayerPage() {
   const { modalProps, showAlert, showConfirm } = useModal()
   const { completedPuzzleIds, completionTimes, displayName, markCompleted } = useCompletions()
   const gridState = useGrid(1, 1)
-  // Clear note highlight when leaving normal/note mode or when interacting with grid in other ways
-  useEffect(() => {
-    if (gridState.inputMode !== 'note' && gridState.inputMode !== 'normal') setHighlightedNote(null)
-  }, [gridState.inputMode])
+  // Only Murdoku picks a letter, and it survives mode switches and crosses/lines/edges so noting
+  // resumes after them; clicking outside the grid is the way to drop it.
   const clearHighlightOnAction = useCallback(() => setHighlightedNote(null), [])
   const timer = useTimer(0)
   const puzzleLeaderboard = usePuzzleLeaderboard(isShared ? undefined : puzzleId)
@@ -174,8 +172,6 @@ export function PlayerPage() {
         // Pre-select suggested mode if puzzle has click actions
         if (data.clickActionLeft) {
           gridState.setInputMode('suggested')
-        } else if (data.tags?.includes('Murdoku')) {
-          gridState.setInputMode('note')
         }
         // Always fetch the solution file if it exists. Normally 4color puzzles are
         // self-validating, but if an explicit solution is provided it takes precedence
@@ -743,14 +739,14 @@ export function PlayerPage() {
       clearSelection={handleClearSelection}
       commitSelection={handleCommitSelection}
       onDragChange={handleDragChange}
-      onLeftClickCell={isSuggestedMode && clickActionLeft && clickActionLeft !== 'line' && clickActionLeft !== 'edge' ? (...a: Parameters<typeof handleLeftClickCell>) => { clearHighlightOnAction(); handleLeftClickCell(...a) } : undefined}
-      onRightClickCell={clickActionRight && clickActionRight !== 'line' ? (...a: Parameters<typeof handleRightClickCell>) => { clearHighlightOnAction(); handleRightClickCell(...a) } : undefined}
-      onCommitEdges={(...a) => { clearHighlightOnAction(); gridState.commitEdges(...a) }}
-      onToggleEdgeCross={(...a) => { clearHighlightOnAction(); gridState.toggleEdgeCross(...a) }}
+      onLeftClickCell={isSuggestedMode && clickActionLeft && clickActionLeft !== 'line' && clickActionLeft !== 'edge' ? handleLeftClickCell : undefined}
+      onRightClickCell={clickActionRight && clickActionRight !== 'line' ? handleRightClickCell : undefined}
+      onCommitEdges={gridState.commitEdges}
+      onToggleEdgeCross={gridState.toggleEdgeCross}
       onCycleEdgeMark={gridState.cycleEdgeMark}
-      onToggleLine={(...a) => { clearHighlightOnAction(); gridState.toggleLine(...a) }}
-      onLineCenterClick={(...a) => { clearHighlightOnAction(); handleLineCenterClick(...a) }}
-      onLineRightCenterClick={(...a) => { clearHighlightOnAction(); handleLineRightCenterClick(...a) }}
+      onToggleLine={gridState.toggleLine}
+      onLineCenterClick={handleLineCenterClick}
+      onLineRightCenterClick={handleLineRightCenterClick}
       isPinching={gridScale.isPinching}
       isTouchDragRef={isTouchDragRef}
       foggedCells={foggedCells}
@@ -801,7 +797,6 @@ export function PlayerPage() {
       selectionCount={gridState.selection.length}
       clearSelection={gridState.clearSelection}
       isMurdoku={isMurdoku}
-      defaultMode={isMurdoku ? 'note' : 'normal'}
     />
   )
 
@@ -906,7 +901,6 @@ export function PlayerPage() {
           highlightedNote={highlightedNote}
           onHighlightedNoteChange={setHighlightedNote}
           puzzleTags={puzzle?.tags}
-          defaultMode={isMurdoku ? 'note' : 'normal'}
           selectionCount={gridState.selection.length}
           clearSelection={gridState.clearSelection}
         />

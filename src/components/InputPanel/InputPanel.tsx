@@ -35,8 +35,6 @@ interface InputPanelProps {
   selectionCount?: number
   clearSelection?: () => void
   isMurdoku?: boolean
-  /** Mode a selected mode button returns to when tapped again. */
-  defaultMode?: InputMode
 }
 
 const PLAYER_MODES: { mode: InputMode; label: string; icon: string }[] = [
@@ -50,11 +48,8 @@ const PLAYER_MODES: { mode: InputMode; label: string; icon: string }[] = [
   { mode: 'line', label: 'Line', icon: '━' },
 ]
 
-// Murdoku plays in notes by default, so Note leads.
-const MURDOKU_PLAYER_MODES = [
-  ...PLAYER_MODES.filter(m => m.mode === 'note'),
-  ...PLAYER_MODES.filter(m => m.mode !== 'note'),
-]
+// Murdoku's Normal mode already notes (tap) and places (hold), so Note would be a duplicate.
+const MURDOKU_PLAYER_MODES = PLAYER_MODES.filter(m => m.mode !== 'note')
 
 export function InputPanel({
   inputMode,
@@ -81,7 +76,6 @@ export function InputPanel({
   selectionCount = 0,
   clearSelection,
   isMurdoku = false,
-  defaultMode = 'normal',
 }: InputPanelProps) {
   const isNoteMode = inputMode === 'note'
   const isColorMode = inputMode === 'color'
@@ -126,7 +120,7 @@ export function InputPanel({
           <button
             key={m.mode}
             className={`ip-mode-btn ${inputMode === m.mode ? 'selected' : ''}`}
-            onClick={() => onInputModeChange(inputMode === m.mode ? defaultMode : m.mode)}
+            onClick={() => onInputModeChange(inputMode === m.mode ? 'normal' : m.mode)}
           >
             <span className="ip-mode-icon">{m.icon}</span>
             <span className="ip-mode-label">{m.label}</span>
