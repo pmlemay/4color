@@ -4,6 +4,7 @@ import { useDragSelect } from '../../hooks/useDragSelect'
 import { useEdgeDrag, expandEdge, detectEdge } from '../../hooks/useEdgeDrag'
 import { detectMarkTarget, getNearestCell, getVirtualCell, MarkTarget } from '../../utils/gridHitTest'
 import { Cell } from './Cell'
+import { LongPress } from '../../hooks/useLetterPaint'
 import './Grid.css'
 
 // How close to an edge a click must land (as a fraction of the cell) to target it in
@@ -39,9 +40,13 @@ interface GridProps {
   revealedFogIds?: Set<string>
   highlightedNote?: string | null
   fixedTheme?: FixedTheme
+  /** Strokes go to onDragChange as they happen instead of selecting cells (Murdoku letter notes). */
+  paintNotes?: boolean
+  /** Cell held down for a long-press placement; it shows the progress ring and the letter. */
+  longPress?: LongPress | null
 }
 
-export function Grid({ grid, selection, debug, inputMode, activeColor, activeMark, clearSelection, commitSelection, onDragChange, onLeftClickCell, onRightClickCell, onCommitEdges, onCommitFixedEdges, onToggleEdgeCross, onCycleEdgeMark, onSetEdgeImage, onToggleFixedMark, onToggleLine, onToggleFixedLine, onLineCenterClick, onLineRightCenterClick, isPinching, isTouchDragRef, foggedCells, fogPreviewCells, revealedFogIds, highlightedNote, fixedTheme }: GridProps) {
+export function Grid({ grid, selection, debug, inputMode, activeColor, activeMark, clearSelection, commitSelection, onDragChange, onLeftClickCell, onRightClickCell, onCommitEdges, onCommitFixedEdges, onToggleEdgeCross, onCycleEdgeMark, onSetEdgeImage, onToggleFixedMark, onToggleLine, onToggleFixedLine, onLineCenterClick, onLineRightCenterClick, isPinching, isTouchDragRef, foggedCells, fogPreviewCells, revealedFogIds, highlightedNote, fixedTheme, paintNotes = false, longPress = null }: GridProps) {
   const beingSelected = useRef<CellPosition[]>([])
   const beingDeselected = useRef<Set<string>>(new Set())
   const [, setRenderTick] = useState(0)
@@ -51,7 +56,7 @@ export function Grid({ grid, selection, debug, inputMode, activeColor, activeMar
   const isFixedMarkDrag = inputMode === 'fixedMark' && activeMark != null
   const isLineMode = inputMode === 'line' || inputMode === 'fixedLine'
   const lineToggleFn = inputMode === 'fixedLine' ? onToggleFixedLine : onToggleLine
-  const isImmediateMode = inputMode === 'cross' || inputMode === 'border' || inputMode === 'fixedBorder' || isColorDrag || isMarkDrag || isFixedMarkDrag || isTextureDrag || isLineMode
+  const isImmediateMode = inputMode === 'cross' || inputMode === 'border' || inputMode === 'fixedBorder' || isColorDrag || isMarkDrag || isFixedMarkDrag || isTextureDrag || isLineMode || paintNotes
   const isEdgeMode = inputMode === 'edge' || inputMode === 'fixedEdge'
   const isEdgeImageMode = inputMode === 'edgeImage' && onSetEdgeImage != null
   const isFixedMarkMode = isFixedMarkDrag
@@ -733,6 +738,7 @@ export function Grid({ grid, selection, debug, inputMode, activeColor, activeMar
                     fogPreview={fogPrev}
                     revealedFogIds={revealedFogIds}
                     highlightedNote={highlightedNote}
+                    longPress={longPress !== null && longPress.row === ri && longPress.col === ci ? longPress : null}
                   />
                 )
               })}

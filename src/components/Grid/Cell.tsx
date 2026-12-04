@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { CellData, CellLabel, MarkShape, CellTexture } from '../../types'
 import { getTextureColors } from '../../utils/textures'
+import { LONG_PRESS_MS, LONG_PRESS_RING_DELAY_MS, LongPress } from '../../hooks/useLetterPaint'
 
 const SHAPE_PATHS: Record<MarkShape, string> = {
   circle:   'M25,8 a17,17 0 1,0 0.001,0 Z',
@@ -220,9 +221,10 @@ interface CellProps {
   fogPreview?: boolean
   revealedFogIds?: Set<string>
   highlightedNote?: string | null
+  longPress?: LongPress | null
 }
 
-export const Cell = React.memo(function Cell({ data, beingSelected, beingDeselected, debug, row, col, totalRows, totalCols, draftEdgeSides, fogged, fogEdges, fogPreview, revealedFogIds, highlightedNote }: CellProps) {
+export const Cell = React.memo(function Cell({ data, beingSelected, beingDeselected, debug, row, col, totalRows, totalCols, draftEdgeSides, fogged, fogEdges, fogPreview, revealedFogIds, highlightedNote, longPress }: CellProps) {
   const { selected, value, notes, fixedValue, fixedColor, color, borders, fixedBorders, labels, crossed, mark, fixedMark, fixedEdgeMarks, fixedVertexMarks, edgeCrosses, edgeDirections, lines, fixedLines, image, edgeImages, fixedTexture } = data
 
   const hasLines = lines[0] || lines[1] || lines[2] || lines[3]
@@ -380,6 +382,19 @@ export const Cell = React.memo(function Cell({ data, beingSelected, beingDeselec
         left: fogEdges[3] ? -1 : 0,
       } : undefined} />}
       {fogPreview && <div className="cell-fog-preview" />}
+      {longPress && (
+        <svg
+          className="long-press-ring notranslate"
+          viewBox="0 0 100 100"
+          style={{ '--long-press-duration': `${LONG_PRESS_MS - LONG_PRESS_RING_DELAY_MS}ms` } as React.CSSProperties}
+          aria-hidden="true"
+        >
+          <circle className="long-press-ring-outline" cx="50" cy="50" r="38" pathLength="100" transform="rotate(-90 50 50)" />
+          <circle className="long-press-ring-sweep" cx="50" cy="50" r="38" pathLength="100" transform="rotate(-90 50 50)" />
+          <text className="long-press-ring-letter" x="50" y="50" textAnchor="middle" dominantBaseline="central">{longPress.letter}</text>
+          {longPress.erase && <line className="long-press-ring-strike" x1="36" y1="64" x2="64" y2="36" />}
+        </svg>
+      )}
       {(fogged || fogPreview) && (['top', 'middle', 'bottom'] as const).map(pos => {
         const lbl = labels[pos]
         if (!lbl?.text) return null

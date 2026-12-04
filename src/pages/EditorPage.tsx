@@ -694,7 +694,6 @@ function Editor() {
     onActiveMarkChange: gridState.setActiveMark,
     toggleMark: gridState.toggleMark,
     hasSelection: gridState.selection.length > 0,
-    onInputModeChange: gridState.setInputMode,
     puzzleType,
     isEditor: true,
     onEnter: () => {

@@ -128,7 +128,29 @@ export function useDragSelect(options: UseDragSelectOptions) {
     optionsRef.current.onSelectionChange(currentSelection.current, false)
   }, [getCellFromEvent])
 
+  // Attach touch listeners natively with { passive: false } so preventDefault works
+  // Delay touch start to avoid triggering actions when a pinch is starting
+  const touchStartTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const pendingTouchPos = useRef<CellPosition | null>(null)
+
+  const commitTouchStart = useCallback(() => {
+    const pos = pendingTouchPos.current
+    if (!pos) return
+    pendingTouchPos.current = null
+    optionsRef.current.onSelectionStart()
+    dragging.current = true
+    currentSelection.current = [pos]
+    optionsRef.current.onSelectionChange([pos], true)
+  }, [])
+
   const handleMouseUp = useCallback(() => {
+    // A tap shorter than the pinch delay lifts before its touch started: start it now so it
+    // ends on this release, not on the next touch (a Murdoku tap would become a long-press).
+    if (touchStartTimer.current) {
+      clearTimeout(touchStartTimer.current)
+      touchStartTimer.current = null
+      commitTouchStart()
+    }
     if (rightDragging.current) {
       rightDragging.current = false
       rightSelection.current = []
@@ -143,26 +165,11 @@ export function useDragSelect(options: UseDragSelectOptions) {
       dragging.current = false
       optionsRef.current.onSelectionEnd(currentSelection.current)
     }
-  }, [])
-
-  // Attach touch listeners natively with { passive: false } so preventDefault works
-  // Delay touch start to avoid triggering actions when a pinch is starting
-  const touchStartTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
-  const pendingTouchPos = useRef<CellPosition | null>(null)
+  }, [commitTouchStart])
 
   useEffect(() => {
     const table = tableRef.current
     if (!table) return
-
-    const commitTouchStart = () => {
-      const pos = pendingTouchPos.current
-      if (!pos) return
-      pendingTouchPos.current = null
-      optionsRef.current.onSelectionStart()
-      dragging.current = true
-      currentSelection.current = [pos]
-      optionsRef.current.onSelectionChange([pos], true)
-    }
 
     const cancelPendingTouch = () => {
       if (touchStartTimer.current) {

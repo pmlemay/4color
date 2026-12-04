@@ -13,9 +13,11 @@ interface UseGridScaleOptions {
   rows: number
   cols: number
   autoResetZoom?: boolean
+  /** Space drawn outside the grid on each side (coordinate numbers), kept in view by the fit. */
+  edgeMargin?: number
 }
 
-export function useGridScale({ rows, cols, autoResetZoom = true }: UseGridScaleOptions) {
+export function useGridScale({ rows, cols, autoResetZoom = true, edgeMargin = 0 }: UseGridScaleOptions) {
   const containerRef = useRef<HTMLDivElement>(null)
   const [fitScale, setFitScale] = useState(1)
   const [zoomLevel, setZoomLevel] = useState(1)
@@ -30,6 +32,9 @@ export function useGridScale({ rows, cols, autoResetZoom = true }: UseGridScaleO
 
   const gridW = cols * CELL_SIZE + GRID_PADDING
   const gridH = rows * CELL_SIZE + GRID_PADDING
+  // The fit counts the margin on both sides so the grid stays centred.
+  const fitW = gridW + 2 * edgeMargin
+  const fitH = gridH + 2 * edgeMargin
 
   // Auto-fit: observe container size and compute fitScale
   useEffect(() => {
@@ -40,7 +45,7 @@ export function useGridScale({ rows, cols, autoResetZoom = true }: UseGridScaleO
       const cw = el.clientWidth
       const ch = el.clientHeight
       if (cw === 0 || ch === 0) return
-      const s = Math.min(cw / gridW, ch / gridH, 1.5) * 0.92
+      const s = Math.min(cw / fitW, ch / fitH, 1.5) * 0.92
       setFitScale(Math.max(0.1, s))
     }
 
@@ -48,7 +53,7 @@ export function useGridScale({ rows, cols, autoResetZoom = true }: UseGridScaleO
     ro.observe(el)
     update()
     return () => ro.disconnect()
-  }, [rows, cols, gridW, gridH])
+  }, [rows, cols, fitW, fitH])
 
   // Reset zoom and pan when puzzle changes (opt-in)
   useEffect(() => {
@@ -288,7 +293,7 @@ export function useGridScale({ rows, cols, autoResetZoom = true }: UseGridScaleO
     if (cw === 0 || ch === 0) return
 
     // Compute fitScale directly (same formula as the ResizeObserver)
-    const currentFitScale = Math.max(0.1, Math.min(cw / gridW, ch / gridH, 1.5) * 0.92)
+    const currentFitScale = Math.max(0.1, Math.min(cw / fitW, ch / fitH, 1.5) * 0.92)
 
     const regionW = (maxCol - minCol + 1) * CELL_SIZE
     const regionH = (maxRow - minRow + 1) * CELL_SIZE
@@ -309,7 +314,7 @@ export function useGridScale({ rows, cols, autoResetZoom = true }: UseGridScaleO
     setFitScale(currentFitScale)
     setPan({ x: -offsetX * eff, y: -offsetY * eff })
     setZoomLevel(newZoom)
-  }, [gridW, gridH])
+  }, [gridW, gridH, fitW, fitH])
 
   const style: React.CSSProperties = {
     transform: `translate(${pan.x}px, ${pan.y}px) scale(${effectiveScale})`,

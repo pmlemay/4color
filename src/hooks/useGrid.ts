@@ -90,9 +90,14 @@ export function useGrid(initialRows: number, initialCols: number) {
   const textureDragAction = useRef<CellTexture | null>(null)
   const autoCrossRulesRef = useRef<AutoCrossRule[]>([])
   const puzzleTypeRef = useRef('')
+  const uniqueValuesRef = useRef(false)
 
   const setAutoCrossRules = useCallback((rules: AutoCrossRule[]) => {
     autoCrossRulesRef.current = rules
+  }, [])
+
+  const setUniqueValues = useCallback((unique: boolean) => {
+    uniqueValuesRef.current = unique
   }, [])
 
   const setPuzzleType = useCallback((type: string) => {
@@ -499,12 +504,14 @@ export function useGrid(initialRows: number, initialCols: number) {
     }
   }, [inputMode, activeColor, activeMark, activeTexture, setGridWithUndo])
 
-  const applyValue = useCallback(
-    (value: string) => {
-      if (selection.length === 0) return
-      setGridWithUndo(prev => {
+  // Takes cells rather than the selection so a Murdoku long-press can place on the pressed cell.
+  const applyValueToCells = useCallback(
+    (cells: CellPosition[], value: string, withUndo = true) => {
+      if (cells.length === 0) return
+      const setter = withUndo ? setGridWithUndo : setGrid
+      setter(prev => {
         const newGrid = cloneGrid(prev)
-        const eligible = selection.filter(pos => !newGrid[pos.row][pos.col].crossed)
+        const eligible = cells.filter(pos => !newGrid[pos.row][pos.col].crossed)
         if (eligible.length === 0) return prev
         const allHaveValue = eligible.every(
           pos => newGrid[pos.row][pos.col].value === value
@@ -513,12 +520,20 @@ export function useGrid(initialRows: number, initialCols: number) {
         for (const pos of eligible) {
           newGrid[pos.row][pos.col].value = newValue
         }
+        // One cell per value (Murdoku suspects): placing it clears the value's notes and its other placement.
+        if (newValue !== null && uniqueValuesRef.current) {
+          const placedKeys = new Set(eligible.map(pos => `${pos.row},${pos.col}`))
+          newGrid.forEach((row, r) => row.forEach((cell, c) => {
+            cell.notes = cell.notes.filter(note => note !== newValue)
+            if (cell.value === newValue && !placedKeys.has(`${r},${c}`)) cell.value = null
+          }))
+        }
         // Auto-cross: when setting a value (not erasing), cross eligible cells
         const rules = autoCrossRulesRef.current
         if (newValue !== null && rules.length > 0) {
           const rows = newGrid.length
           const cols = newGrid[0].length
-          const targets = getAutoCrossTargets(selection, rules, rows, cols)
+          const targets = getAutoCrossTargets(cells, rules, rows, cols)
           for (const t of targets) {
             const cell = newGrid[t.row][t.col]
             if (!cell.value && !cell.fixedValue && !cell.mark && !cell.fixedMark) {
@@ -529,7 +544,12 @@ export function useGrid(initialRows: number, initialCols: number) {
         return newGrid
       })
     },
-    [selection, setGridWithUndo]
+    [setGridWithUndo, setGrid]
+  )
+
+  const applyValue = useCallback(
+    (value: string) => applyValueToCells(selection, value),
+    [selection, applyValueToCells]
   )
 
   const applyColor = useCallback(
@@ -616,27 +636,28 @@ export function useGrid(initialRows: number, initialCols: number) {
     [selection, setGridWithUndo]
   )
 
-  // Apply/toggle a note on specific cells (not the current selection) — used when a
-  // note value is pre-selected and the player taps cells to drop that note directly.
-  const addNoteToCells = useCallback(
-    (cells: CellPosition[], value: string) => {
+  // Adds or removes one note on specific cells, so a Murdoku letter drag keeps its first
+  // cell's action. Cells showing a value are skipped: a note there would be invisible.
+  const setNoteOnCells = useCallback(
+    (cells: CellPosition[], value: string, present: boolean, withUndo: boolean) => {
       if (cells.length === 0) return
-      setGridWithUndo(prev => {
+      const setter = withUndo ? setGridWithUndo : setGrid
+      setter(prev => {
         const newGrid = cloneGrid(prev)
         for (const pos of cells) {
           const cell = newGrid[pos.row][pos.col]
-          if (cell.crossed) continue
+          if (cell.crossed || cell.value || cell.fixedValue) continue
           const idx = cell.notes.indexOf(value)
-          if (idx !== -1) {
+          if (!present && idx !== -1) {
             cell.notes.splice(idx, 1)
-          } else if (cell.notes.length < MAX_NOTES) {
+          } else if (present && idx === -1 && cell.notes.length < MAX_NOTES) {
             cell.notes.push(value)
           }
         }
         return newGrid
       })
     },
-    [setGridWithUndo]
+    [setGridWithUndo, setGrid]
   )
 
   const applyLabel = useCallback(
@@ -1229,12 +1250,13 @@ export function useGrid(initialRows: number, initialCols: number) {
     commitSelection,
     onDragChange,
     applyValue,
+    applyValueToCells,
     applyColor,
     eraseColor,
     applyFixedValue,
     applyFixedColor,
     addNote,
-    addNoteToCells,
+    setNoteOnCells,
     applyLabel,
     removeLabel,
     toggleCross,
@@ -1262,6 +1284,7 @@ export function useGrid(initialRows: number, initialCols: number) {
     removeRow,
     removeCol,
     setAutoCrossRules,
+    setUniqueValues,
     setPuzzleType,
     setIsEditor,
     undo,

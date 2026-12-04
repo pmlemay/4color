@@ -35,6 +35,8 @@ interface InputPanelProps {
   selectionCount?: number
   clearSelection?: () => void
   isMurdoku?: boolean
+  /** Mode a selected mode button returns to when tapped again. */
+  defaultMode?: InputMode
 }
 
 const PLAYER_MODES: { mode: InputMode; label: string; icon: string }[] = [
@@ -46,6 +48,12 @@ const PLAYER_MODES: { mode: InputMode; label: string; icon: string }[] = [
   { mode: 'edge', label: 'Edge', icon: '⊟' },
   { mode: 'mark', label: 'Mark', icon: '◯' },
   { mode: 'line', label: 'Line', icon: '━' },
+]
+
+// Murdoku plays in notes by default, so Note leads.
+const MURDOKU_PLAYER_MODES = [
+  ...PLAYER_MODES.filter(m => m.mode === 'note'),
+  ...PLAYER_MODES.filter(m => m.mode !== 'note'),
 ]
 
 export function InputPanel({
@@ -73,6 +81,7 @@ export function InputPanel({
   selectionCount = 0,
   clearSelection,
   isMurdoku = false,
+  defaultMode = 'normal',
 }: InputPanelProps) {
   const isNoteMode = inputMode === 'note'
   const isColorMode = inputMode === 'color'
@@ -113,11 +122,11 @@ export function InputPanel({
             <span className="ip-mode-label">Suggested</span>
           </button>
         )}
-        {PLAYER_MODES.map(m => (
+        {(isMurdoku ? MURDOKU_PLAYER_MODES : PLAYER_MODES).map(m => (
           <button
             key={m.mode}
             className={`ip-mode-btn ${inputMode === m.mode ? 'selected' : ''}`}
-            onClick={() => onInputModeChange(inputMode === m.mode ? 'normal' : m.mode)}
+            onClick={() => onInputModeChange(inputMode === m.mode ? defaultMode : m.mode)}
           >
             <span className="ip-mode-icon">{m.icon}</span>
             <span className="ip-mode-label">{m.label}</span>

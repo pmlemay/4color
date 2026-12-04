@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useParams, useSearchParams, Link, useNavigate } from 'react-router-dom'
 import { useGrid } from '../hooks/useGrid'
 import { useKeyboard } from '../hooks/useKeyboard'
+import { useLetterPaint } from '../hooks/useLetterPaint'
 import { useTheme } from '../hooks/useTheme'
 import { useModal } from '../hooks/useModal'
 import { useIsMobile } from '../hooks/useIsMobile'
@@ -42,6 +43,9 @@ import { captureThumbnail } from '../utils/captureThumbnail'
  * rejects were tens to hundreds of milliseconds — a page load, not a player.
  */
 const MIN_PLAUSIBLE_TIME_MS = 1000
+
+/** Width of the row strip beside a Murdoku grid, the wider of the two; matches `.grid-coords-left` in Grid.css. */
+const GRID_COORDS_SIZE = 30
 
 export function PlayerPage() {
   const { puzzleId } = useParams()
@@ -108,7 +112,8 @@ export function PlayerPage() {
 
   const gridRows = puzzle?.gridSize?.rows || 1
   const gridCols = puzzle?.gridSize?.cols || 1
-  const gridScale = useGridScale({ rows: gridRows, cols: gridCols })
+  const isMurdoku = puzzle?.tags?.includes('Murdoku') ?? false
+  const gridScale = useGridScale({ rows: gridRows, cols: gridCols, edgeMargin: isMurdoku ? GRID_COORDS_SIZE : 0 })
 
   const valueSet = useMemo(() => {
     if (!puzzle) return []
@@ -161,6 +166,7 @@ export function PlayerPage() {
         }
         gridState.setGrid(grid)
         gridState.setAutoCrossRules(data.autoCrossRules || [])
+        gridState.setUniqueValues(data.tags?.includes('Murdoku') ?? false)
         gridState.setPuzzleType(data.puzzleType || '')
         // Initialize click actions from puzzle data
         if (data.clickActionLeft) setClickActionLeft(data.clickActionLeft)
@@ -168,6 +174,8 @@ export function PlayerPage() {
         // Pre-select suggested mode if puzzle has click actions
         if (data.clickActionLeft) {
           gridState.setInputMode('suggested')
+        } else if (data.tags?.includes('Murdoku')) {
+          gridState.setInputMode('note')
         }
         // Always fetch the solution file if it exists. Normally 4color puzzles are
         // self-validating, but if an explicit solution is provided it takes precedence
@@ -264,6 +272,9 @@ export function PlayerPage() {
   const [clickActionLeft, setClickActionLeft] = useState('')
   const [clickActionRight, setClickActionRight] = useState('cross')
   const autoCrossRules: AutoCrossRule[] = puzzle?.autoCrossRules || []
+  // Murdoku's letter modes never select cells: with a letter picked a stroke notes it, without one the grid ignores it.
+  const isMurdokuLetterMode = isMurdoku && (gridState.inputMode === 'normal' || gridState.inputMode === 'note')
+  const letterPaint = useLetterPaint(gridState, isMurdokuLetterMode ? highlightedNote : null)
 
   useKeyboard({
     inputMode: gridState.inputMode,
@@ -284,8 +295,8 @@ export function PlayerPage() {
     clearSelection: gridState.clearSelection,
     onHighlightedNoteChange: setHighlightedNote,
     highlightedNote,
-    isMurdoku: puzzle?.tags?.includes('Murdoku') ?? false,
-    onInputModeChange: gridState.setInputMode,
+    isMurdoku,
+    valueSet,
     puzzleType,
   })
 
@@ -537,6 +548,10 @@ export function PlayerPage() {
   const touchProcessed = useRef<Set<string>>(new Set())
 
   const handleDragChange = useCallback((sel: CellPosition[]) => {
+    if (isMurdokuLetterMode) {
+      letterPaint.paintStroke(sel)
+      return
+    }
     if (!isSuggestedMode || !clickActionLeft || clickActionLeft === 'line' || clickActionLeft === 'edge') {
       gridState.onDragChange(sel)
       return
@@ -577,23 +592,19 @@ export function PlayerPage() {
         return applyActionToGrid(mid, pos, action, true, action === clickActionLeft ? suggestedAutoCross : undefined)
       })
     }
-  }, [isSuggestedMode, clickActionLeft, clickActionRight, suggestedAutoCross, gridState])
+  }, [isMurdokuLetterMode, letterPaint, isSuggestedMode, clickActionLeft, clickActionRight, suggestedAutoCross, gridState])
 
   const handleCommitSelection = useCallback((sel: CellPosition[], ctrlHeld?: boolean) => {
+    // Unconditional: the mode can change mid-stroke, and its stroke must still end.
+    letterPaint.endStroke()
+    if (isMurdokuLetterMode) return
     if (isSuggestedMode) {
       touchProcessed.current.clear()
       touchCycleAction.current = null
       return
     }
-    // Note mode with a pre-selected note: tapping cells drops that note directly,
-    // so the player doesn't have to re-tap the letter for each cell.
-    if (gridState.inputMode === 'note' && highlightedNote && !ctrlHeld && sel.length > 0) {
-      gridState.addNoteToCells(sel, highlightedNote)
-      gridState.clearSelection()
-      return
-    }
     gridState.commitSelection(sel, ctrlHeld)
-  }, [isSuggestedMode, gridState, highlightedNote])
+  }, [letterPaint, isMurdokuLetterMode, isSuggestedMode, gridState])
 
   const handleClearSelection = useCallback(() => {
     touchProcessed.current.clear()
@@ -721,7 +732,7 @@ export function PlayerPage() {
     </div>
   )
 
-  const gridElement = (
+  const gridTable = (
     <Grid
       grid={gridState.grid}
       selection={gridState.selection}
@@ -746,8 +757,23 @@ export function PlayerPage() {
       revealedFogIds={revealedFogGroupIds}
       highlightedNote={highlightedNote}
       fixedTheme={puzzle?.fixedTheme}
+      paintNotes={isMurdokuLetterMode}
+      longPress={letterPaint.longPress}
     />
   )
+
+  // Murdoku clues name rows and columns, so number them.
+  const gridElement = isMurdoku ? (
+    <div className="grid-coords-frame">
+      <div className="grid-coords grid-coords-top" aria-hidden="true">
+        {Array.from({ length: gridCols }, (_, c) => <span key={c}>C{c + 1}</span>)}
+      </div>
+      <div className="grid-coords grid-coords-left" aria-hidden="true">
+        {Array.from({ length: gridRows }, (_, r) => <span key={r}>R{r + 1}</span>)}
+      </div>
+      {gridTable}
+    </div>
+  ) : gridTable
 
   const inputPanel = (
     <InputPanel
@@ -774,7 +800,8 @@ export function PlayerPage() {
       onHighlightedNoteChange={setHighlightedNote}
       selectionCount={gridState.selection.length}
       clearSelection={gridState.clearSelection}
-      isMurdoku={puzzle?.tags?.includes('Murdoku') ?? false}
+      isMurdoku={isMurdoku}
+      defaultMode={isMurdoku ? 'note' : 'normal'}
     />
   )
 
@@ -879,6 +906,7 @@ export function PlayerPage() {
           highlightedNote={highlightedNote}
           onHighlightedNoteChange={setHighlightedNote}
           puzzleTags={puzzle?.tags}
+          defaultMode={isMurdoku ? 'note' : 'normal'}
           selectionCount={gridState.selection.length}
           clearSelection={gridState.clearSelection}
         />

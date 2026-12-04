@@ -22,7 +22,8 @@ interface UseKeyboardOptions {
   onHighlightedNoteChange?: (note: string | null) => void
   highlightedNote?: string | null
   isMurdoku?: boolean
-  onInputModeChange?: (mode: InputMode) => void
+  /** Letters a Murdoku key can pick, the same ones the suspect buttons offer. */
+  valueSet?: string[]
   puzzleType?: string
   isEditor?: boolean
 }
@@ -85,17 +86,6 @@ export function useKeyboard(options: UseKeyboardOptions) {
         return
       }
 
-      // Mode switching hotkeys (bare keys) when no cells are selected
-      if (!e.shiftKey && !e.ctrlKey && !e.altKey && !e.metaKey && options.hasSelection === false && options.onInputModeChange) {
-        const upper = e.key.toUpperCase()
-        const MODE_KEYS: Record<string, InputMode> = { S: 'suggested', N: 'normal', C: 'color', X: 'cross', B: 'border', E: 'edge', M: 'mark', L: 'line' }
-        if (upper in MODE_KEYS) {
-          e.preventDefault()
-          options.onInputModeChange(MODE_KEYS[upper])
-          return
-        }
-      }
-
       const value = getKeyValue(e)
       if (!value) return
       e.preventDefault()
@@ -111,6 +101,15 @@ export function useKeyboard(options: UseKeyboardOptions) {
           } else {
             options.addNote(unshifted)
           }
+        }
+        return
+      }
+
+      // Murdoku with no cell selected: the key picks that suspect, like tapping its button
+      // (the same key again drops it).
+      if (options.isMurdoku && (options.inputMode === 'normal' || options.inputMode === 'note') && (options.selectionCount ?? 0) === 0) {
+        if (options.valueSet?.includes(value)) {
+          options.onHighlightedNoteChange?.(options.highlightedNote === value ? null : value)
         }
         return
       }
@@ -184,5 +183,5 @@ export function useKeyboard(options: UseKeyboardOptions) {
 
     window.addEventListener('keydown', handler)
     return () => window.removeEventListener('keydown', handler)
-  }, [options.inputMode, options.applyValue, options.applyColor, options.applyFixedValue, options.applyFixedColor, options.addNote, options.clearValues, options.eraseColor, options.undo, options.redo, options.onEnter, options.onActiveColorChange, options.onActiveMarkChange, options.toggleMark, options.hasSelection, options.selectionCount, options.clearSelection, options.onHighlightedNoteChange, options.highlightedNote, options.isMurdoku, options.onInputModeChange, options.puzzleType, options.isEditor])
+  }, [options.inputMode, options.applyValue, options.applyColor, options.applyFixedValue, options.applyFixedColor, options.addNote, options.clearValues, options.eraseColor, options.undo, options.redo, options.onEnter, options.onActiveColorChange, options.onActiveMarkChange, options.toggleMark, options.hasSelection, options.selectionCount, options.clearSelection, options.onHighlightedNoteChange, options.highlightedNote, options.isMurdoku, options.valueSet, options.puzzleType, options.isEditor])
 }

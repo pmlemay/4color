@@ -5,14 +5,20 @@ import { IconBrowser } from './IconBrowser'
 import './Toolbar.css'
 
 const PLAYER_MODES: { mode: InputMode; label: string }[] = [
-  { mode: 'normal', label: 'Normal (N)' },
+  { mode: 'normal', label: 'Normal' },
   { mode: 'note', label: 'Note (Shift+Key)' },
-  { mode: 'color', label: 'Color (C)' },
-  { mode: 'cross', label: 'X Cross (X)' },
-  { mode: 'border', label: 'Border (B)' },
-  { mode: 'edge', label: 'Edge (E)' },
-  { mode: 'mark', label: 'Marks (M)' },
-  { mode: 'line', label: 'Line (L)' },
+  { mode: 'color', label: 'Color' },
+  { mode: 'cross', label: 'X Cross' },
+  { mode: 'border', label: 'Border' },
+  { mode: 'edge', label: 'Edge' },
+  { mode: 'mark', label: 'Marks' },
+  { mode: 'line', label: 'Line' },
+]
+
+// Murdoku plays in notes by default, so Note leads.
+const MURDOKU_PLAYER_MODES = [
+  ...PLAYER_MODES.filter(m => m.mode === 'note'),
+  ...PLAYER_MODES.filter(m => m.mode !== 'note'),
 ]
 
 const MARK_SHAPES: MarkShape[] = ['circle', 'square', 'triangle', 'diamond', 'pentagon', 'hexagon', 'star', 'dot', 'bigcircle', 'bigcirclefilled', 'dashV', 'dashH', 'arrowLeft', 'arrowDown', 'arrowRight', 'arrowUp']
@@ -89,6 +95,8 @@ interface ToolbarProps {
   onImageImport?: () => void
   edgeImageMode?: boolean
   onEdgeImageModeToggle?: () => void
+  /** Mode a selected mode button returns to when clicked again. */
+  defaultMode?: InputMode
   activeMark?: MarkShape | null
   onActiveMarkChange?: (mark: MarkShape | null) => void
   onMarkSelect?: (shape: MarkShape) => void
@@ -165,6 +173,7 @@ export function Toolbar({
   onImageImport,
   edgeImageMode = false,
   onEdgeImageModeToggle,
+  defaultMode = 'normal',
   activeMark = null,
   onActiveMarkChange,
   onMarkSelect,
@@ -216,6 +225,7 @@ export function Toolbar({
 }: ToolbarProps) {
   const showPalette = inputMode === 'color' || inputMode === 'fixedColor'
   const showLabel = inputMode === 'label'
+  const isMurdoku = puzzleTags?.includes('Murdoku') ?? false
 
   const [labelText, setLabelText] = useState('')
   const [labelAlign, setLabelAlign] = useState<LabelAlign>('top')
@@ -258,7 +268,7 @@ export function Toolbar({
     <button
       key={m.mode}
       className={`tb-btn ${inputMode === m.mode ? 'selected' : ''}`}
-      onClick={() => onInputModeChange(inputMode === m.mode ? 'normal' : m.mode)}
+      onClick={() => onInputModeChange(inputMode === m.mode ? defaultMode : m.mode)}
     >
       {m.label}
     </button>
@@ -284,9 +294,10 @@ export function Toolbar({
         {inputMode === 'suggested' && puzzleType === 'archipelago' && (<><div>Left-click: toggle black. Right-click: toggle green</div><div>Touch: black &rarr; green &rarr; clear</div></>)}
         {inputMode === 'suggested' && puzzleType === 'ero-regions' && (<><div>Click/drag edges to draw borders. Right-click: toggle X</div><div>Touch: drag edges to draw borders</div></>)}
         {inputMode === 'suggested' && !puzzleType && (clickActionLeft ? 'Custom click actions configured.' : 'Select click actions below.')}
-        {inputMode === 'normal' && 'Type any key to set value. Same key to remove.'}
+        {inputMode === 'normal' && !isMurdoku && 'Type any key to set value. Same key to remove.'}
+        {(inputMode === 'normal' || inputMode === 'note') && isMurdoku && 'Pick a suspect (click or type its letter), then click/drag cells to note it. Hold a cell 1 s to place it, or to remove it if it is already there.'}
         {inputMode === 'color' && (activeColor !== null ? 'Drag to paint. Click swatch again to deselect.' : 'Press 0-9 or click swatch. Click to lock color for drag painting.')}
-        {inputMode === 'note' && 'Type to add/remove notes (max 9).'}
+        {inputMode === 'note' && !isMurdoku && 'Type to add/remove notes (max 9).'}
         {inputMode === 'cross' && 'Click/drag to toggle X marks.'}
         {inputMode === 'border' && 'Drag to create/remove borders.'}
         {inputMode === 'edge' && 'Click/drag edges to toggle individual borders.'}
@@ -298,8 +309,10 @@ export function Toolbar({
 
       <div className="tb-section">
         <div className="tb-section-title">Input Mode</div>
-        {renderModeBtn({ mode: 'suggested', label: puzzleHasClickActions ? 'Suggested (S)' : 'Custom (S)' })}
-        {PLAYER_MODES.map(renderModeBtn)}
+        {/* The puzzle's own suggested actions lead; a custom setup is a last resort, so it trails. */}
+        {puzzleHasClickActions && renderModeBtn({ mode: 'suggested', label: 'Suggested' })}
+        {(isMurdoku ? MURDOKU_PLAYER_MODES : PLAYER_MODES).map(renderModeBtn)}
+        {!puzzleHasClickActions && renderModeBtn({ mode: 'suggested', label: 'Custom' })}
       </div>
 
       {(inputMode === 'normal' || inputMode === 'note') && puzzleTags?.includes('Murdoku') && valueSet && valueSet.length > 0 && (
