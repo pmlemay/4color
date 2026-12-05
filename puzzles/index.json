@@ -701,7 +701,8 @@
       "rook"
     ],
     "puzzleType": "murdoku",
-    "clickActionRight": "cross"
+    "clickActionRight": "cross",
+    "thumbnail": "thumbnails/sitting-ovation.png"
   },
   {
     "id": "castle-siege-murdoku",
