@@ -1,0 +1,1916 @@
+{
+  "id": "sitting-ovation",
+  "title": "Sitting Ovation",
+  "authors": [
+    "PmLemay"
+  ],
+  "specialRules": [
+    "Everyone was either all sitting or all standing."
+  ],
+  "rules": [
+    "Place everyone on the grid according to their clue to find the murderer. He was in a region alone with the victim.",
+    "Only 1 person per row and per column.",
+    "\"Beside\" means in the same room and orthogonally adjacent.",
+    "Only trashcans and plants cannot be occupied."
+  ],
+  "clues": [
+    "A (Man - Alfred). He was beside a trashcan.",
+    "B (Woman - Bonnie). She was in an area of 4 people.",
+    "C (Woman - Celeste). She was beside the scene area. She was west of Kieran.",
+    "D (Woman - Dinah). She was in Balcony B. She was not alone.",
+    "E (Man - Elliott). He was beside a wall.",
+    "F (Woman - Fiona). She was west of Alfred.",
+    "G (Woman - Genevieve). She was either beside a carpet or on a carpet.",
+    "H (Man - Herbert). He was in the backroom.",
+    "I (Woman - Ingrid). She was in the first column.",
+    "J (Woman - Julia). She was one row north of Alfred.",
+    "K (Man - Kieran). He was in the last row. He was not on a carpet.",
+    "V (Man - Viktor). The victim. He was alone with the murderer."
+  ],
+  "difficulty": "Hard",
+  "tags": [
+    "Murdoku"
+  ],
+  "autoCrossRules": [
+    "rook"
+  ],
+  "puzzleType": "murdoku",
+  "clickActionRight": "cross",
+  "fixedTheme": "dark",
+  "gridSize": {
+    "rows": 12,
+    "cols": 12
+  },
+  "cells": [
+    {
+      "row": 0,
+      "col": 0,
+      "borders": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 0
+      }
+    },
+    {
+      "row": 0,
+      "col": 1,
+      "fixedColor": "lilac",
+      "borders": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "fixedTexture": {
+        "type": "wood",
+        "variant": 0
+      }
+    },
+    {
+      "row": 0,
+      "col": 2,
+      "fixedColor": "lilac",
+      "fixedTexture": {
+        "type": "wood",
+        "variant": 0
+      }
+    },
+    {
+      "row": 0,
+      "col": 3,
+      "fixedColor": "lilac",
+      "fixedTexture": {
+        "type": "wood",
+        "variant": 0
+      }
+    },
+    {
+      "row": 0,
+      "col": 4,
+      "fixedColor": "lilac",
+      "fixedTexture": {
+        "type": "wood",
+        "variant": 0
+      }
+    },
+    {
+      "row": 0,
+      "col": 5,
+      "fixedColor": "lilac",
+      "fixedTexture": {
+        "type": "wood",
+        "variant": 0
+      }
+    },
+    {
+      "row": 0,
+      "col": 6,
+      "fixedColor": "lilac",
+      "fixedTexture": {
+        "type": "wood",
+        "variant": 0
+      }
+    },
+    {
+      "row": 0,
+      "col": 7,
+      "fixedColor": "lilac",
+      "fixedTexture": {
+        "type": "wood",
+        "variant": 0
+      }
+    },
+    {
+      "row": 0,
+      "col": 8,
+      "fixedColor": "lilac",
+      "fixedTexture": {
+        "type": "wood",
+        "variant": 0
+      }
+    },
+    {
+      "row": 0,
+      "col": 9,
+      "fixedColor": "lilac",
+      "borders": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "fixedTexture": {
+        "type": "wood",
+        "variant": 0
+      }
+    },
+    {
+      "row": 0,
+      "col": 10,
+      "borders": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "fixedTexture": {
+        "type": "wood",
+        "variant": 2
+      }
+    },
+    {
+      "row": 0,
+      "col": 11,
+      "image": "img0",
+      "fixedTexture": {
+        "type": "wood",
+        "variant": 2
+      }
+    },
+    {
+      "row": 1,
+      "col": 0,
+      "borders": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "image": "img0",
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 0
+      }
+    },
+    {
+      "row": 1,
+      "col": 1,
+      "fixedColor": "lilac",
+      "borders": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "fixedTexture": {
+        "type": "wood",
+        "variant": 0
+      }
+    },
+    {
+      "row": 1,
+      "col": 2,
+      "fixedColor": "lilac",
+      "borders": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "fixedTexture": {
+        "type": "wood",
+        "variant": 0
+      }
+    },
+    {
+      "row": 1,
+      "col": 3,
+      "fixedColor": "lilac",
+      "borders": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "labels": {
+        "bottom": {
+          "text": "Scene",
+          "bold": true,
+          "badge": true,
+          "size": 15
+        }
+      },
+      "fixedTexture": {
+        "type": "wood",
+        "variant": 0
+      }
+    },
+    {
+      "row": 1,
+      "col": 4,
+      "fixedColor": "lilac",
+      "borders": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "fixedTexture": {
+        "type": "wood",
+        "variant": 0
+      }
+    },
+    {
+      "row": 1,
+      "col": 5,
+      "fixedColor": "lilac",
+      "borders": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "fixedTexture": {
+        "type": "wood",
+        "variant": 0
+      }
+    },
+    {
+      "row": 1,
+      "col": 6,
+      "fixedColor": "lilac",
+      "borders": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "fixedTexture": {
+        "type": "wood",
+        "variant": 0
+      }
+    },
+    {
+      "row": 1,
+      "col": 7,
+      "fixedColor": "lilac",
+      "borders": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "fixedTexture": {
+        "type": "wood",
+        "variant": 0
+      }
+    },
+    {
+      "row": 1,
+      "col": 8,
+      "fixedColor": "lilac",
+      "borders": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "fixedTexture": {
+        "type": "wood",
+        "variant": 0
+      }
+    },
+    {
+      "row": 1,
+      "col": 9,
+      "borders": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "labels": {
+        "bottom": {
+          "text": "Backroom",
+          "bold": true,
+          "badge": true,
+          "size": 15
+        }
+      },
+      "fixedTexture": {
+        "type": "wood",
+        "variant": 2
+      }
+    },
+    {
+      "row": 1,
+      "col": 10,
+      "borders": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "image": "img0",
+      "fixedTexture": {
+        "type": "wood",
+        "variant": 2
+      }
+    },
+    {
+      "row": 1,
+      "col": 11,
+      "borders": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "image": "img1",
+      "fixedTexture": {
+        "type": "wood",
+        "variant": 2
+      }
+    },
+    {
+      "row": 2,
+      "col": 0,
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 0
+      }
+    },
+    {
+      "row": 2,
+      "col": 1,
+      "borders": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "image": "img0",
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 0
+      }
+    },
+    {
+      "row": 2,
+      "col": 2,
+      "borders": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "image": "img0",
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 0
+      }
+    },
+    {
+      "row": 2,
+      "col": 3,
+      "borders": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "image": "img0",
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 2
+      }
+    },
+    {
+      "row": 2,
+      "col": 4,
+      "borders": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 2
+      }
+    },
+    {
+      "row": 2,
+      "col": 5,
+      "borders": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "image": "img0",
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 2
+      }
+    },
+    {
+      "row": 2,
+      "col": 6,
+      "borders": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 2
+      }
+    },
+    {
+      "row": 2,
+      "col": 7,
+      "borders": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "image": "img0",
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 2
+      }
+    },
+    {
+      "row": 2,
+      "col": 8,
+      "borders": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 2
+      }
+    },
+    {
+      "row": 2,
+      "col": 9,
+      "borders": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 2
+      }
+    },
+    {
+      "row": 2,
+      "col": 10,
+      "borders": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 2
+      }
+    },
+    {
+      "row": 2,
+      "col": 11,
+      "borders": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 2
+      }
+    },
+    {
+      "row": 3,
+      "col": 0,
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 0
+      }
+    },
+    {
+      "row": 3,
+      "col": 1,
+      "borders": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "image": "img2",
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 0
+      }
+    },
+    {
+      "row": 3,
+      "col": 2,
+      "borders": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "image": "img0",
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 2
+      }
+    },
+    {
+      "row": 3,
+      "col": 3,
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 2
+      }
+    },
+    {
+      "row": 3,
+      "col": 4,
+      "image": "img0",
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 2
+      }
+    },
+    {
+      "row": 3,
+      "col": 5,
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 2
+      }
+    },
+    {
+      "row": 3,
+      "col": 6,
+      "image": "img0",
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 2
+      }
+    },
+    {
+      "row": 3,
+      "col": 7,
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 2
+      }
+    },
+    {
+      "row": 3,
+      "col": 8,
+      "borders": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "image": "img0",
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 2
+      }
+    },
+    {
+      "row": 3,
+      "col": 9,
+      "borders": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "image": "img0",
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 1
+      }
+    },
+    {
+      "row": 3,
+      "col": 10,
+      "borders": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "image": "img0",
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 1
+      }
+    },
+    {
+      "row": 3,
+      "col": 11,
+      "borders": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "image": "img0",
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 1
+      }
+    },
+    {
+      "row": 4,
+      "col": 0,
+      "borders": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 0
+      }
+    },
+    {
+      "row": 4,
+      "col": 1,
+      "borders": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "image": "img0",
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 2
+      }
+    },
+    {
+      "row": 4,
+      "col": 2,
+      "image": "img0",
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 2
+      }
+    },
+    {
+      "row": 4,
+      "col": 3,
+      "image": "img0",
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 2
+      }
+    },
+    {
+      "row": 4,
+      "col": 4,
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 2
+      }
+    },
+    {
+      "row": 4,
+      "col": 5,
+      "image": "img0",
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 2
+      }
+    },
+    {
+      "row": 4,
+      "col": 6,
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 2
+      }
+    },
+    {
+      "row": 4,
+      "col": 7,
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 2
+      }
+    },
+    {
+      "row": 4,
+      "col": 8,
+      "borders": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 2
+      }
+    },
+    {
+      "row": 4,
+      "col": 9,
+      "borders": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "image": "img3",
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 1
+      }
+    },
+    {
+      "row": 4,
+      "col": 10,
+      "image": "img4",
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 1
+      }
+    },
+    {
+      "row": 4,
+      "col": 11,
+      "image": "img4",
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 1
+      }
+    },
+    {
+      "row": 5,
+      "col": 0,
+      "borders": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 0
+      }
+    },
+    {
+      "row": 5,
+      "col": 1,
+      "borders": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 2
+      }
+    },
+    {
+      "row": 5,
+      "col": 2,
+      "borders": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 2
+      }
+    },
+    {
+      "row": 5,
+      "col": 3,
+      "image": "img0",
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 2
+      }
+    },
+    {
+      "row": 5,
+      "col": 4,
+      "image": "img0",
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 2
+      }
+    },
+    {
+      "row": 5,
+      "col": 5,
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 2
+      }
+    },
+    {
+      "row": 5,
+      "col": 6,
+      "image": "img0",
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 2
+      }
+    },
+    {
+      "row": 5,
+      "col": 7,
+      "borders": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 2
+      }
+    },
+    {
+      "row": 5,
+      "col": 8,
+      "borders": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "image": "img0",
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 2
+      }
+    },
+    {
+      "row": 5,
+      "col": 9,
+      "borders": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 2
+      }
+    },
+    {
+      "row": 5,
+      "col": 10,
+      "borders": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "labels": {
+        "bottom": {
+          "text": "Balcony A",
+          "bold": true,
+          "badge": true,
+          "size": 15
+        }
+      },
+      "image": "img0",
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 1
+      }
+    },
+    {
+      "row": 5,
+      "col": 11,
+      "borders": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "image": "img0",
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 1
+      }
+    },
+    {
+      "row": 6,
+      "col": 0,
+      "borders": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 0
+      }
+    },
+    {
+      "row": 6,
+      "col": 1,
+      "borders": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "image": "img0",
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 1
+      }
+    },
+    {
+      "row": 6,
+      "col": 2,
+      "borders": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 1
+      }
+    },
+    {
+      "row": 6,
+      "col": 3,
+      "borders": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "image": "img0",
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 2
+      }
+    },
+    {
+      "row": 6,
+      "col": 4,
+      "borders": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "labels": {
+        "bottom": {
+          "text": "Ground floor",
+          "bold": true,
+          "badge": true,
+          "size": 15
+        }
+      },
+      "image": "img0",
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 2
+      }
+    },
+    {
+      "row": 6,
+      "col": 5,
+      "borders": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "image": "img0",
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 2
+      }
+    },
+    {
+      "row": 6,
+      "col": 6,
+      "borders": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "image": "img0",
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 2
+      }
+    },
+    {
+      "row": 6,
+      "col": 7,
+      "borders": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 0
+      }
+    },
+    {
+      "row": 6,
+      "col": 8,
+      "borders": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 0
+      }
+    },
+    {
+      "row": 6,
+      "col": 9,
+      "borders": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 0
+      }
+    },
+    {
+      "row": 6,
+      "col": 10,
+      "borders": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 0
+      }
+    },
+    {
+      "row": 6,
+      "col": 11,
+      "borders": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 0
+      }
+    },
+    {
+      "row": 7,
+      "col": 0,
+      "borders": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 0
+      }
+    },
+    {
+      "row": 7,
+      "col": 1,
+      "borders": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 1
+      }
+    },
+    {
+      "row": 7,
+      "col": 2,
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 1
+      }
+    },
+    {
+      "row": 7,
+      "col": 3,
+      "borders": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "image": "img5",
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 1
+      }
+    },
+    {
+      "row": 7,
+      "col": 4,
+      "borders": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "image": "img0",
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 1
+      }
+    },
+    {
+      "row": 7,
+      "col": 5,
+      "borders": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 1
+      }
+    },
+    {
+      "row": 7,
+      "col": 6,
+      "borders": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "image": "img0",
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 0
+      }
+    },
+    {
+      "row": 7,
+      "col": 7,
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 0
+      }
+    },
+    {
+      "row": 7,
+      "col": 8,
+      "borders": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "image": "img0",
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 0
+      }
+    },
+    {
+      "row": 7,
+      "col": 9,
+      "borders": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 1
+      }
+    },
+    {
+      "row": 7,
+      "col": 10,
+      "borders": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "image": "img0",
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 1
+      }
+    },
+    {
+      "row": 7,
+      "col": 11,
+      "borders": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 1
+      }
+    },
+    {
+      "row": 8,
+      "col": 0,
+      "borders": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 0
+      }
+    },
+    {
+      "row": 8,
+      "col": 1,
+      "borders": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "image": "img1",
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 1
+      }
+    },
+    {
+      "row": 8,
+      "col": 2,
+      "image": "img0",
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 1
+      }
+    },
+    {
+      "row": 8,
+      "col": 3,
+      "image": "img6",
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 1
+      }
+    },
+    {
+      "row": 8,
+      "col": 4,
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 1
+      }
+    },
+    {
+      "row": 8,
+      "col": 5,
+      "borders": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "image": "img0",
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 1
+      }
+    },
+    {
+      "row": 8,
+      "col": 6,
+      "borders": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 0
+      }
+    },
+    {
+      "row": 8,
+      "col": 7,
+      "image": "img0",
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 0
+      }
+    },
+    {
+      "row": 8,
+      "col": 8,
+      "borders": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 0
+      }
+    },
+    {
+      "row": 8,
+      "col": 9,
+      "borders": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "image": "img0",
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 1
+      }
+    },
+    {
+      "row": 8,
+      "col": 10,
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 1
+      }
+    },
+    {
+      "row": 8,
+      "col": 11,
+      "image": "img0",
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 1
+      }
+    },
+    {
+      "row": 9,
+      "col": 0,
+      "borders": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "labels": {
+        "bottom": {
+          "text": "Aisle",
+          "bold": true,
+          "badge": true,
+          "size": 15
+        }
+      },
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 0
+      }
+    },
+    {
+      "row": 9,
+      "col": 1,
+      "borders": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 1
+      }
+    },
+    {
+      "row": 9,
+      "col": 2,
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 1
+      }
+    },
+    {
+      "row": 9,
+      "col": 3,
+      "image": "img6",
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 1
+      }
+    },
+    {
+      "row": 9,
+      "col": 4,
+      "borders": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "image": "img1",
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 1
+      }
+    },
+    {
+      "row": 9,
+      "col": 5,
+      "borders": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "image": "img0",
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 1
+      }
+    },
+    {
+      "row": 9,
+      "col": 6,
+      "borders": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 0
+      }
+    },
+    {
+      "row": 9,
+      "col": 7,
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 0
+      }
+    },
+    {
+      "row": 9,
+      "col": 8,
+      "borders": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 0
+      }
+    },
+    {
+      "row": 9,
+      "col": 9,
+      "borders": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 1
+      }
+    },
+    {
+      "row": 9,
+      "col": 10,
+      "image": "img0",
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 1
+      }
+    },
+    {
+      "row": 9,
+      "col": 11,
+      "image": "img0",
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 1
+      }
+    },
+    {
+      "row": 10,
+      "col": 0,
+      "borders": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "image": "img0",
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 1
+      }
+    },
+    {
+      "row": 10,
+      "col": 1,
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 1
+      }
+    },
+    {
+      "row": 10,
+      "col": 2,
+      "image": "img0",
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 1
+      }
+    },
+    {
+      "row": 10,
+      "col": 3,
+      "borders": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "image": "img6",
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 1
+      }
+    },
+    {
+      "row": 10,
+      "col": 4,
+      "borders": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "image": "img0",
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 0
+      }
+    },
+    {
+      "row": 10,
+      "col": 5,
+      "borders": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 0
+      }
+    },
+    {
+      "row": 10,
+      "col": 6,
+      "image": "img1",
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 0
+      }
+    },
+    {
+      "row": 10,
+      "col": 7,
+      "image": "img0",
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 0
+      }
+    },
+    {
+      "row": 10,
+      "col": 8,
+      "borders": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 0
+      }
+    },
+    {
+      "row": 10,
+      "col": 9,
+      "borders": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "image": "img0",
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 1
+      }
+    },
+    {
+      "row": 10,
+      "col": 10,
+      "borders": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "labels": {
+        "bottom": {
+          "text": "Balcony B",
+          "bold": true,
+          "badge": true,
+          "size": 15
+        }
+      },
+      "image": "img0",
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 1
+      }
+    },
+    {
+      "row": 10,
+      "col": 11,
+      "borders": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "image": "img0",
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 1
+      }
+    },
+    {
+      "row": 11,
+      "col": 0,
+      "image": "img3",
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 1
+      }
+    },
+    {
+      "row": 11,
+      "col": 1,
+      "labels": {
+        "bottom": {
+          "text": "Mezzanine",
+          "bold": true,
+          "badge": true,
+          "size": 15
+        }
+      },
+      "image": "img4",
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 1
+      }
+    },
+    {
+      "row": 11,
+      "col": 2,
+      "image": "img4",
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 1
+      }
+    },
+    {
+      "row": 11,
+      "col": 3,
+      "borders": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "image": "img7",
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 1
+      }
+    },
+    {
+      "row": 11,
+      "col": 4,
+      "borders": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 0
+      }
+    },
+    {
+      "row": 11,
+      "col": 5,
+      "image": "img2",
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 0
+      }
+    },
+    {
+      "row": 11,
+      "col": 6,
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 0
+      }
+    },
+    {
+      "row": 11,
+      "col": 7,
+      "image": "img0",
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 0
+      }
+    },
+    {
+      "row": 11,
+      "col": 8,
+      "image": "img2",
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 0
+      }
+    },
+    {
+      "row": 11,
+      "col": 9,
+      "borders": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "labels": {
+        "bottom": {
+          "text": "Gallery",
+          "bold": true,
+          "badge": true,
+          "size": 15
+        }
+      },
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 0
+      }
+    },
+    {
+      "row": 11,
+      "col": 10,
+      "borders": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 0
+      }
+    },
+    {
+      "row": 11,
+      "col": 11,
+      "borders": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "fixedTexture": {
+        "type": "carpet",
+        "variant": 0
+      }
+    }
+  ],
+  "createdAt": "2026-12-05",
+  "images": {
+    "img0": "data:image/png;base64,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",
+    "img1": "data:image/png;base64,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",
+    "img2": "data:image/png;base64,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",
+    "img3": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAYAAAAeP4ixAAABnUlEQVR4AeyZzU7CQBSFz9RSGrE1EdCNW3/eyUcgvAsLXLr1Udz5AsadGDRqkFYi1NA6Q9LdTX9DZtrcCScTJty5850zbFoLLRkMYlqQnAgnsicHyKuVjEZ3yXgcNEkkCIRwkSTeTpBzA0SDpPEnCdaLXwSvy3qayfo85fXIqc8EkRzYLNdYzcN6epP1ecrrkVOfCZIGQ82WbaHTc+D43fo6qr9HJRBhCZxcDDG4PkVfzrV1Nay9T2mQru9KiAE6hx2YNAqDCCHgnx/vIBx5FUyCUGcpDqL+EwYCKAilwiDqxyaLQUxLhxNpcyJa2fhqabWfaM6JEKZoXeJEtNpPNOdECFO0LnEiWu0nmnMihClalzgRrfYTzTkRwhStS4UTif+2WL2HiMINop9I66Gp5oVBVLF6Mv/19IHF8yfkqweYNEqBpAePtzGCl+/0qxFzJRB1cnXN5o8z7Eml960MomBMUiaIen3QO/PQv5SP/Q1XJohy3HZtOF7XeJEgsW0/SIj7JokEOZhMbsV0etMkkSAyicZ9GMS0yFqTyD8AAAD//7SYnkgAAAAGSURBVAMAgJ2Xg+RBOLEAAAAASUVORK5CYII=",
+    "img4": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAYAAAAeP4ixAAABCElEQVR4AeyZMQ6DMAxFXQ90ogvqEdpL9QzchjP0Nr0FFV1L1ZmaLYqcoA7EYH3El8DGMfkPsoTJyYGJbA0kiIDISg7w1LajB8k/MtVE+xePzzcl1Usup1xtmMuNEefCutR1XCP3/B0+lNRLcjnlasNcbow4F9alruMauefqdCQP4uZyJg+Sn32l9bDwsJhIYcMX24HIokWFHwCRwoYvtgMRxSLTEIiY2q80BxHFFNMQiJjarzQHEcUU0xCImNqvNAcRxRTTEIiY2q80BxHFFNMQiJjarzT3Q2R49LRB/f1Ofog0V9lWcCCuatnocaD507rLIrB78aHrbh40ExEg+z8xka0xdEPkBwAA//97OuICAAAABklEQVQDAEaO7oNX+lb9AAAAAElFTkSuQmCC",
+    "img5": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAYAAAAeP4ixAAABdElEQVR4AeyTyW7CMBRFr9MmgTZNqwysuumC0n8DPql/14FFpQpKBayMg8gCnCAPOEboWXqyeHqD7z0hwJUcEnJpIIkIEXHkQOOnxcfjdz6dLi4uJpOvNh8ahYCxHjh/2AXE7TvqtzCW6AmpqznH+neFxefcLj5Ev2EsZ8v6NSfvZiL7FqEDm/ka/99/djET/Yax+jmDkL2exiu4DRDeR4jS2DrCJEIQ3sDmnCTSNpgFDNmwRPE2QC5u2yhGA6TPj23rlPLaQuK0J0QUCO9CpQWqRdXcp5ccURKrthzUKQthjO1cy4aF8bKDzUc/qk+1n/WRj0rkryV0j7qQ6j9h6Jbuo0zqlYWYDO+yh4R06bbKLiKi4lKXNeck0uW7pV0kRLLEc4KIeAYgrScikiWeE0TEMwBpPRGRLPGcICKeAUjriYhkiecEEfEMQFpPRCRLPCeIiGMA2uOJiLZljhuIiGODtccTEW3LHDcQEccGa4+/GiJbAAAA//8Ybo9dAAAABklEQVQDAF/cX0d0BC1mAAAAAElFTkSuQmCC",
+    "img6": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAYAAAAeP4ixAAAA40lEQVR4AeySMQrCUBBExVvZCB5AELSzEAstNDmWVxOxErs0riaNzTT/47AqL5AUE3Yn/72MR+KKpjm97ngcjnGbr+M8WcRluoxuu48+d9/dZjd09r3X2erd2bZ38blDJA8yvPmxBwf5NmEYwYiJAL+WCWz1WoxUozMNYsQEtnotRqrRmQYxYgJbvRYj1ehMgxgRYFMjjKTiF+UYEVBSI4yk4hflGBFQUiOMpOIX5RgRUFIjjKTiF+UYEVBSI4yk4hflGBFQPhkV78JIMTLzAEbMgIvXY6QYmXkAI2bAxev/xsgTAAD//4VhivwAAAAGSURBVAMAVDlsODj9sbEAAAAASUVORK5CYII=",
+    "img7": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAYAAAAeP4ixAAAB+UlEQVR4AexZy07CQBS9jAETsWokxOjKjf6DGxM/wMREXbEwxuhC4W/gE3Tjtxj3JoYYBVRE3o9S6PWWl4ZMobNoZmqm6enA7R3uued0WHQYcA5MJm8JaF/fYOUwgfm9I3zfP0bz/AqduN8wzy4HNZ26nwcnvzVTqRqH7iDEbWRwJ2AX3Yhqhs10BG0Eu2cPOIfoyhZmplOGvNOVGRLzeq4KZt0csmMhYGHXdJB9MKR/gmlUX8qnH485aH01AftDR2QTnVefJEYDYAQbDbPcNqxmN4x9nDdXqfusRo/PBK8VKGdLYLUtpUh6IcOahTpMUGyAs8C9TFQth0VWFmGM6KYBbliKRyFEC161BsZ8WGwnDmOsbK2CG5Y3DGqEltR4pmKjuswEhdKNCArme7p2xHeJBQtoRwQF8z1dO8KRWGpIOyJVfk5x7QhHFKkh7YhU+TnFtSMcUaSGtCNS5ecU145wRJEa0o5IlZ9TXDvCEUVqSMwR9PcNfa/Tgy7tx3QbXWFRxBoR/nnvE6yWBeXnEpSeilDPV71PHGUq00ivY4GDES/hgRUe3kAFVLLff8kLf1bGEWHmUxNYbJe2FRTG2vb6FGX+VxYxaKNHYYSjET7zqajzaN1RLBiw7Xviyj1ZKJ1OBAaZzAW3Cwo6jtAQ/FM3opqH/8aRHwAAAP//qMYCQQAAAAZJREFUAwC606x0HrgIOQAAAABJRU5ErkJggg=="
+  }
+}

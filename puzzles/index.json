@@ -683,6 +683,27 @@
     "thumbnail": "thumbnails/soccer-game-murdoku.png"
   },
   {
+    "id": "sitting-ovation",
+    "file": "sitting-ovation.json",
+    "title": "Sitting Ovation",
+    "authors": [
+      "PmLemay"
+    ],
+    "gridSize": {
+      "rows": 12,
+      "cols": 12
+    },
+    "difficulty": "Hard",
+    "tags": [
+      "Murdoku"
+    ],
+    "autoCrossRules": [
+      "rook"
+    ],
+    "puzzleType": "murdoku",
+    "clickActionRight": "cross"
+  },
+  {
     "id": "castle-siege-murdoku",
     "file": "castle-siege-murdoku.json",
     "title": "Castle Murdoku",
