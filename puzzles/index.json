@@ -581,6 +581,30 @@
     "thumbnail": "thumbnails/nurikabe-murdoku.png"
   },
   {
+    "id": "climbing-gym-murdoku",
+    "file": "climbing-gym-murdoku.json",
+    "title": "Climbing Gym Murdoku",
+    "authors": [
+      "PmLemay",
+      "MarcoB",
+      "Karasoft"
+    ],
+    "gridSize": {
+      "rows": 10,
+      "cols": 10
+    },
+    "difficulty": "Hard",
+    "tags": [
+      "Murdoku"
+    ],
+    "autoCrossRules": [
+      "rook"
+    ],
+    "puzzleType": "murdoku",
+    "clickActionRight": "cross",
+    "thumbnail": "thumbnails/climbing-gym-murdoku.png"
+  },
+  {
     "id": "4color-3",
     "file": "4color-3.json",
     "title": "4-Color",
